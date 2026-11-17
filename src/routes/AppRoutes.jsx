@@ -1,37 +1,47 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { lazy } from 'react'
 
 import Layout from '../components/layout/Layout'
 import ProtectedRoute from '../components/auth/ProtectedRoute'
-import Login from '../pages/Login'
-import OfficialWorkspace from '../pages/OfficialWorkspace'
-import AdminDashboard from '../pages/AdminDashboard'
-import RoleWorkspace from '../pages/RoleWorkspace'
-import ItiOperationalWorkspace from '../pages/ItiOperationalWorkspace'
-import AipOperationalWorkspace from '../pages/AipOperationalWorkspace'
-import SpvOperationalWorkspace from '../pages/SpvOperationalWorkspace'
 
-import Home from '../pages/Home'
-import AboutSetu from '../pages/AboutSetu'
-import Governance from '../pages/Governance'
-import Clusters from '../pages/Clusters'
-import IndustryPartners from '../pages/IndustryPartners'
-import SPVs from '../pages/SPVs'
-import SIPs from '../pages/SIPs'
-import Documents from '../pages/Documents'
-import Dashboard from '../pages/Dashboard'
-import News from '../pages/News'
-import Gallery from '../pages/Gallery'
-import Contact from '../pages/Contact'
-import Search from '../pages/Search'
-import Sitemap from '../pages/Sitemap'
-import NotFound from '../pages/NotFound'
+const Lazy = (importFn) => lazy(() => importFn().then((mod) => ({ default: mod.default })))
 
-import ClusterDetail from '../pages/clusters/ClusterDetail'
-import AipDetail from '../pages/industryPartners/AipDetail'
-import SpvDetail from '../pages/spvs/SpvDetail'
-import SipDetail from '../pages/sips/SipDetail'
-import NewsDetail from '../pages/news/NewsDetail'
-import PolicyPage from '../pages/policy/PolicyPage'
+const Login = Lazy(() => import('../pages/Login'))
+const Home = Lazy(() => import('../pages/Home'))
+const AboutSetu = Lazy(() => import('../pages/AboutSetu'))
+const Governance = Lazy(() => import('../pages/Governance'))
+const Clusters = Lazy(() => import('../pages/Clusters'))
+const IndustryPartners = Lazy(() => import('../pages/IndustryPartners'))
+const SPVs = Lazy(() => import('../pages/SPVs'))
+const SIPs = Lazy(() => import('../pages/SIPs'))
+const Documents = Lazy(() => import('../pages/Documents'))
+const Dashboard = Lazy(() => import('../pages/Dashboard'))
+const News = Lazy(() => import('../pages/News'))
+const Gallery = Lazy(() => import('../pages/Gallery'))
+const Contact = Lazy(() => import('../pages/Contact'))
+const Search = Lazy(() => import('../pages/Search'))
+const Sitemap = Lazy(() => import('../pages/Sitemap'))
+const NotFound = Lazy(() => import('../pages/NotFound'))
+const ClusterDetail = Lazy(() => import('../pages/clusters/ClusterDetail'))
+const AipDetail = Lazy(() => import('../pages/industryPartners/AipDetail'))
+const SpvDetail = Lazy(() => import('../pages/spvs/SpvDetail'))
+const SipDetail = Lazy(() => import('../pages/sips/SipDetail'))
+const NewsDetail = Lazy(() => import('../pages/news/NewsDetail'))
+const PolicyPage = Lazy(() => import('../pages/policy/PolicyPage'))
+
+const AdminDashboard = Lazy(() => import('../pages/AdminDashboard'))
+const OfficialWorkspace = Lazy(() => import('../pages/OfficialWorkspace'))
+const RoleWorkspace = Lazy(() => import('../pages/RoleWorkspace'))
+const UserManagement = Lazy(() => import('../pages/UserManagement'))
+const RoleManagement = Lazy(() => import('../pages/RoleManagement'))
+const AcademicWorkspace = Lazy(() => import('../pages/AcademicWorkspace'))
+const FinanceWorkspace = Lazy(() => import('../pages/FinanceWorkspace'))
+const IntegrationWorkspace = Lazy(() => import('../pages/IntegrationWorkspace'))
+const ApprovalWorkspace = Lazy(() => import('../pages/ApprovalWorkspace'))
+const AuditWorkspace = Lazy(() => import('../pages/AuditWorkspace'))
+const ItiOperationalWorkspace = Lazy(() => import('../pages/ItiOperationalWorkspace'))
+const AipOperationalWorkspace = Lazy(() => import('../pages/AipOperationalWorkspace'))
+const SpvOperationalWorkspace = Lazy(() => import('../pages/SpvOperationalWorkspace'))
 
 const AppRoutes = () => (
   <Routes>
@@ -78,6 +88,13 @@ const AppRoutes = () => (
         </Route>
         <Route element={<ProtectedRoute roles={['super_admin', 'state_pmu_admin', 'det_content_admin', 'approving_authority']} />}>
           <Route path="admin" element={<AdminDashboard />} />
+          <Route path="admin/users" element={<UserManagement />} />
+          <Route path="admin/roles" element={<RoleManagement />} />
+          <Route path="admin/academic" element={<AcademicWorkspace />} />
+          <Route path="admin/finance" element={<FinanceWorkspace />} />
+          <Route path="admin/integrations" element={<IntegrationWorkspace />} />
+          <Route path="admin/approvals" element={<ApprovalWorkspace />} />
+          <Route path="admin/audit-logs" element={<AuditWorkspace />} />
         </Route>
       </Route>
 

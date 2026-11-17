@@ -52,6 +52,11 @@ export const te = {
   'nav.news': 'వార్తలు & గ్యాలరీ',
   'nav.contact': 'సంప్రదించండి',
 
+  // administration
+  'nav.admin': 'నியంత్రణ',
+  'nav.workspace': 'నా жұもの',
+  'nav.official': 'అధికೃತ பணిచేయப்பட்டది',
+
   // footer
   'footer.quickLinks': 'త్వరిత లింక్‌లు',
   'footer.policies': 'విధానాలు',

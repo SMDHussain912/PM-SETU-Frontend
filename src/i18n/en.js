@@ -45,6 +45,11 @@ export const en = {
   'nav.news': 'News & Gallery',
   'nav.contact': 'Contact',
 
+  // administration
+  'nav.admin': 'Administration',
+  'nav.workspace': 'My workspace',
+  'nav.official': 'Official workspace',
+
   // footer
   'footer.quickLinks': 'Quick Links',
   'footer.policies': 'Policies',
